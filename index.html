@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple college student marks, percentage, grade and CGPA calculator.">
+  <title>Student Results | College Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">SR</span><span>Student<span class="brand-light">Results</span></span></a>
+    <span class="topbar-note">COLLEGE RESULT CALCULATOR</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ACADEMIC PERFORMANCE</p>
+        <h1>Calculate your results.<br><span>Know where you stand.</span></h1>
+        <p class="hero-copy">Enter your subject marks and credits to calculate your percentage, result status, grade and estimated CGPA.</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="panel student-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">STEP 01</p><h2>Student details</h2></div>
+        <span class="step-tag">Your information</span>
+      </div>
+      <div class="form-grid">
+        <label>Student name<input id="studentName" type="text" placeholder="Enter your name" autocomplete="name"></label>
+        <label>Hall ticket / roll number<input id="rollNumber" type="text" placeholder="Enter your roll number"></label>
+        <label>College / university <span class="optional">(optional)</span><input id="collegeName" type="text" placeholder="Enter college name"></label>
+        <label>Semester / examination<input id="semester" type="text" placeholder="e.g. B.Tech - Semester 4"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">STEP 02</p><h2>Enter subject marks</h2></div>
+        <button class="btn btn-secondary" id="addSubject" type="button">＋ Add subject</button>
+      </div>
+      <p class="helper">Enter the marks obtained, maximum marks, pass marks and subject credits. Credits are used for the weighted CGPA estimate.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Subject name</th><th>Obtained</th><th>Maximum</th><th>Pass marks</th><th>Credits</th><th></th></tr></thead>
+          <tbody id="subjectRows"></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><span id="subjectCount">3 subjects added</span><span>Minimum 1 subject required</span></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="calculateBtn" type="button">Calculate my result <span>→</span></button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+      </div>
+      <p id="errorMessage" class="error-message" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="results-section" id="resultsSection" hidden aria-live="polite">
+      <div class="section-heading result-heading">
+        <div><p class="eyebrow">STEP 03</p><h2>Your result summary</h2></div>
+        <button class="btn btn-secondary" id="printBtn" type="button">Print result</button>
+      </div>
+      <div class="result-banner" id="resultBanner">
+        <div><p class="eyebrow">OVERALL RESULT</p><h3 id="resultStatus">PASS</h3><p id="studentSummary"></p></div>
+        <div class="banner-symbol" aria-hidden="true">✓</div>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card"><span>Total marks</span><strong id="totalMarks">0 / 0</strong><small>Obtained / maximum</small></article>
+        <article class="metric-card"><span>Percentage</span><strong id="percentage">0%</strong><small>Overall score</small></article>
+        <article class="metric-card"><span>Overall grade</span><strong id="overallGrade">-</strong><small>Based on percentage</small></article>
+        <article class="metric-card"><span>Estimated CGPA</span><strong id="cgpa">0.00</strong><small>Credit-weighted grade points</small></article>
+      </div>
+      <div class="panel breakdown-panel">
+        <div class="section-heading"><div><p class="eyebrow">SUBJECT BREAKDOWN</p><h2>Performance by subject</h2></div></div>
+        <div class="table-wrap">
+          <table class="breakdown-table">
+            <thead><tr><th>Subject</th><th>Marks</th><th>Percentage</th><th>Grade</th><th>Status</th></tr></thead>
+            <tbody id="breakdownRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="disclaimer">This is an estimate based on the grading rules built into this demo. Your college or university may use a different grading scale, pass requirement or CGPA formula. Confirm the official rules before relying on the result.</p>
+    </section>
+
+    <footer><span>StudentResults</span><span>Built for learning · Runs locally in your browser</span></footer>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
